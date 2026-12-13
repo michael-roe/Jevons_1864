@@ -37,13 +37,18 @@ def interpret : Formula → Prop
 --
 
 theorem sound_equal_reflexive (a : Formula) :
-    interpret (Formula.equal a a) := by sorry
+    interpret (Formula.equal a a) := by rfl
 
 --
 --  Equality is symmetric
 --
 --  Chapter II, section 22
 --
+
+theorem sound_equal_symmetric (a b : Formula) :
+    interpret (Formula.equal a b) → interpret (Formula.equal b a) := by
+  intro h
+  simpa [interpret] using h.symm
 
 --
 --  Equality is transitive
