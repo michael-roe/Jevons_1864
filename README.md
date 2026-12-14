@@ -14,12 +14,12 @@ or the Logic of Quality Apart From Quantity.
 say that they are associative. This formalization defines them to be
 associative.
 
-- **Referential transparency of negation.* Jevons says that A.B = C.D if
+- **Referential transparency of negation.** Jevons says that A.B = C.D if
 A = C and B = D, and similarly for +, but doesn't say that referential
 transparency also applies to negation. This formalization defines it
 as applying to negation too.
 
-- **De Morgans's Law.* In contrast to some more modern approaches
+- **De Morgans's Law.** In contrast to some more modern approaches
 to propositional logic, Jevons defines
 not (A.B) = B.(not C) + (not B).C + (not B).(not C)
 and then derives De Morgan's Law later.
@@ -35,4 +35,3 @@ is B", using an approach inspired by that of William Thomson
 (_Outline of the laws of thought_, 1842) and George Boole. This
 chapter has not been Lean formalized; it is not clear that it can be
 made mathematically rigorous.
-
