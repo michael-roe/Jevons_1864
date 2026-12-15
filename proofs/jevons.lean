@@ -79,7 +79,11 @@ theorem sound_equal_symmetric (a b : Formula) :
 theorem sound_equal_transitive (a b c : Formula) :
     interpret {left := a, right :=  b} →
       interpret {left := b, right := c} → 
-      interpret {left := a, right := c} := by sorry
+      interpret {left := a, right := c} := by
+  unfold interpret
+  dsimp
+  intro hab hbc x
+  exact (hab x).trans (hbc x)
 
 --
 --  And is commutative
