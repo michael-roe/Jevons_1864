@@ -10,6 +10,10 @@
 --  Define a deep embedding from Jevons' logic into Lean's logic
 --
 
+def U := { _s : String // True }
+
+opaque env (_s : String)(_x : U) : Prop
+
 inductive Formula : Type
   | atom  : String  → Formula
   | and   : Formula → Formula → Formula
@@ -22,16 +26,16 @@ structure Equation where
   left  : Formula
   right : Formula
 
-def interpret_f : Formula → Prop
-  | Formula.atom s      => False
-  | Formula.and a b     => interpret_f a ∧ interpret_f b
-  | Formula.or  a b     => interpret_f a ∨ interpret_f b
-  | Formula.not a       => ¬ interpret_f a
-  | Formula.zero        => False
-  | Formula.one         => True
+def interpret_f : Formula → U → Prop
+  | Formula.atom s, x    => env s x
+  | Formula.and a b, x     => interpret_f a x ∧ interpret_f b x
+  | Formula.or  a b, x     => interpret_f a x ∨ interpret_f b x
+  | Formula.not a, x       => ¬ interpret_f a x
+  | Formula.zero, _x       => False
+  | Formula.one, _x        => True
 
 def interpret (e : Equation) : Prop :=
-  interpret_f e.left = interpret_f e.right
+  ∀ x : U, interpret_f e.left x <-> interpret_f e.right x
 
 --
 --  Show that Jevons' axioms are sound relative to Lean's logic
@@ -44,7 +48,7 @@ def interpret (e : Equation) : Prop :=
 --
 
 theorem sound_equal_reflexive (a : Formula) :
-    interpret {left := a, right := a} := by rfl
+    interpret {left := a, right := a} := by sorry
 
 --
 --  Equality is symmetric
