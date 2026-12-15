@@ -48,7 +48,10 @@ def interpret (e : Equation) : Prop :=
 --
 
 theorem sound_equal_reflexive (a : Formula) :
-    interpret {left := a, right := a} := by sorry
+    interpret {left := a, right := a} := by
+  unfold interpret
+  intro x
+  exact Iff.rfl
 
 --
 --  Equality is symmetric
