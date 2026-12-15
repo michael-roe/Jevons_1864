@@ -11,6 +11,7 @@
 --
 
 inductive Formula : Type
+  | atom  : String  → Formula
   | and   : Formula → Formula → Formula
   | or    : Formula → Formula → Formula
   | not   : Formula → Formula
@@ -22,6 +23,7 @@ structure Equation where
   right : Formula
 
 def interpret_f : Formula → Prop
+  | Formula.atom s      => False
   | Formula.and a b     => interpret_f a ∧ interpret_f b
   | Formula.or  a b     => interpret_f a ∨ interpret_f b
   | Formula.not a       => ¬ interpret_f a
