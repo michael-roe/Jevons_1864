@@ -19,6 +19,10 @@ A = C and B = D, and similarly for +, but doesn't say that referential
 transparency also applies to negation. This formalization defines it
 as applying to negation too.
 
+- **Law of the Excluded Middle.** Jevon's logic is a classical logic
+(rather than intuitionistic) because it has the Law of the Excluded
+Middle and double negation as axioms.
+
 - **De Morgans's Law.** In contrast to some more modern approaches
 to propositional logic, Jevons defines
 not (A.B) = B.(not C) + (not B).C + (not B).(not C)
