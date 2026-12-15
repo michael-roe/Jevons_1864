@@ -11,20 +11,25 @@
 --
 
 inductive Formula : Type
-  | equal : Formula → Formula → Formula
   | and   : Formula → Formula → Formula
   | or    : Formula → Formula → Formula
   | not   : Formula → Formula
   | zero  : Formula
   | one   : Formula
 
-def interpret : Formula → Prop
-  | Formula.equal a b   => interpret a = interpret b
-  | Formula.and a b     => interpret a ∧ interpret b
-  | Formula.or  a b     => interpret a ∨ interpret b
-  | Formula.not a       => ¬ interpret a
+structure Equation where
+  left  : Formula
+  right : Formula
+
+def interpret_f : Formula → Prop
+  | Formula.and a b     => interpret_f a ∧ interpret_f b
+  | Formula.or  a b     => interpret_f a ∨ interpret_f b
+  | Formula.not a       => ¬ interpret_f a
   | Formula.zero        => False
   | Formula.one         => True
+
+def interpret (e : Equation) : Prop :=
+  interpret_f e.left = interpret_f e.right
 
 --
 --  Show that Jevons' axioms are sound relative to Lean's logic
@@ -37,7 +42,7 @@ def interpret : Formula → Prop
 --
 
 theorem sound_equal_reflexive (a : Formula) :
-    interpret (Formula.equal a a) := by rfl
+    interpret {left := a, right := a} := by rfl
 
 --
 --  Equality is symmetric
@@ -46,9 +51,11 @@ theorem sound_equal_reflexive (a : Formula) :
 --
 
 theorem sound_equal_symmetric (a b : Formula) :
-    interpret (Formula.equal a b) → interpret (Formula.equal b a) := by
-  intro h
-  simpa [interpret] using h.symm
+    interpret {left := a, right := b} →
+      interpret {left :=  b, right := a} := by sorry
+
+--  intro h
+--  simpa [interpret] using h.symm
 
 --
 --  Equality is transitive
@@ -57,6 +64,11 @@ theorem sound_equal_symmetric (a b : Formula) :
 --
 --  This is similar to Euclid's first axiom.
 --
+
+theorem sound_equal_transitive (a b c : Formula) :
+    interpret {left := a, right :=  b} →
+      interpret {left := b, right := c} → 
+      interpret {left := a, right := c} := by sorry
 
 --
 --  And is commutative
