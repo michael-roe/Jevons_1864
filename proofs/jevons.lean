@@ -60,11 +60,13 @@ theorem sound_equal_reflexive (a : Formula) :
 --
 
 theorem sound_equal_symmetric (a b : Formula) :
-    interpret {left := a, right := b} →
-      interpret {left :=  b, right := a} := by sorry
-
---  intro h
---  simpa [interpret] using h.symm
+    interpret {left := a, right := b} <->
+      interpret {left :=  b, right := a} := by
+  unfold interpret
+  dsimp
+  constructor
+  · intro h x; exact (h x).symm
+  · intro h x; exact (h x).symm
 
 --
 --  Equality is transitive
