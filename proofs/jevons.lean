@@ -2,7 +2,7 @@
 --
 --  Lean formalization of:
 --
---  Jevons, W. Stanley. Pure Login or the Logic of Quality Apart From Quantity
+--  Jevons, W. Stanley. Pure Logic or the Logic of Quality Apart From Quantity
 --  London: Edward Stanford, 1864.
 --
 
@@ -27,7 +27,7 @@ def interpret : Formula → Prop
   | Formula.one         => True
 
 --
---  Show that Jevons' axiom are sound relative to Lean's logic
+--  Show that Jevons' axioms are sound relative to Lean's logic
 --
 
 --
