@@ -12,6 +12,8 @@
 
 def U := { _s : String // True }
 
+theorem u_nonempty : Nonempty U := ⟨⟨"", trivial⟩⟩
+
 opaque env (_s : String)(_x : U) : Prop
 
 inductive Formula : Type
@@ -36,6 +38,10 @@ def interpret_f : Formula → U → Prop
 
 def interpret (e : Equation) : Prop :=
   ∀ x : U, interpret_f e.left x <-> interpret_f e.right x
+
+theorem interpret_contradiction :
+    ¬ interpret {left := Formula.one, right := Formula.zero} := by
+  sorry
 
 --
 --  Show that Jevons' axioms are sound relative to Lean's logic
