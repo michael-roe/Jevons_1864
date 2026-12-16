@@ -41,7 +41,9 @@ def interpret (e : Equation) : Prop :=
 
 theorem interpret_contradiction :
     ¬ interpret {left := Formula.one, right := Formula.zero} := by
-  sorry
+  unfold interpret
+  dsimp
+  simp [interpret_f, u_nonempty]
 
 --
 --  Show that Jevons' axioms are sound relative to Lean's logic
