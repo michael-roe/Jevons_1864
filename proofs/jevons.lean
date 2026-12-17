@@ -171,3 +171,13 @@ theorem sound_equal_transitive (a b c : Formula) :
 --
 --  Chapter 10, section 107 isn't sound in my model
 --
+
+theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
+  intro e h
+  induction h with
+  | refl =>
+    simp [sound_equal_reflexive]
+  | symm =>
+    sorry
+  | trans =>
+    sorry
