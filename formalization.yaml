@@ -1,0 +1,22 @@
+project:
+  name: "jevons_1864"
+  authors: ["Michael Roe"]
+  responsible_maintainers: ["Michael Roe"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Pure Logic or the Logic of Quality Apart From Quantity"
+    authors: ["W. Stanley Jevons"]
+    year: "1864"
+    type: "book"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["DeepSeek-4.1"]
+
+review:
+  status: "unchecked"
