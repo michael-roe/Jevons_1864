@@ -45,6 +45,14 @@ theorem interpret_contradiction :
   dsimp
   simp [interpret_f, u_nonempty]
 
+inductive Provable : Equation -> Prop
+  | refl (a : Formula) : Provable {left := a, right := a}
+  | symm (a b : Formula) : Provable {left := a, right := b}
+    -> Provable {left := b, right := a}
+  | trans (a b c : Formula) : Provable {left := a, right := b}
+    -> Provable {left := b, right := c}
+    -> Provable {left := a, right := c}
+
 --
 --  Show that Jevons' axioms are sound relative to Lean's logic
 --
