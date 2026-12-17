@@ -136,3 +136,38 @@ theorem sound_equal_transitive (a b c : Formula) :
 --  A(B + C) = AB + AC
 --
 
+
+--
+--  Double Negative
+--
+--  Chapter VIII, section 83
+--
+
+--
+--  Negation of or
+--
+--  Chapter VIII, section 85
+--
+--  not (B + C) = B.not(C) + not(B).C + not(B).not(C)
+--
+
+--
+--  Law of Contradiction
+--
+--  Chapter VIII, section 93
+--
+--  A.not(A) = 0
+
+--
+--  0.A = 0
+--
+
+
+--
+--  Chapter X, section 105
+--
+--  If A = B, then A /= not B
+
+--
+--  Chapter 10, section 107 isn't sound in my model
+--
