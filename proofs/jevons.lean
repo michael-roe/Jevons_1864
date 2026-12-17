@@ -183,3 +183,9 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   | trans h1 h2 h3 h4 h5 h6 h7  =>
     have h8 := sound_equal_transitive h1 h2 h3
     exact h8 h6 h7
+
+theorem consistency :
+    ¬ Provable {left := Formula.one, right := Formula.zero} := by
+  intro h
+  exact interpret_contradiction (soundness h)
+
