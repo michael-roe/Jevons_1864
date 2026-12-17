@@ -180,6 +180,6 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   | symm _ _ _ h1 =>
     simp [sound_equal_symmetric]
     exact h1
-  | trans =>
-
-    sorry
+  | trans h1 h2 h3 h4 h5 h6 h7  =>
+    have h8 := sound_equal_transitive h1 h2
+    exact h8 (c := h3) h6 h7
