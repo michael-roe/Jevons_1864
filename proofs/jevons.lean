@@ -177,7 +177,9 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   induction h with
   | refl =>
     simp [sound_equal_reflexive]
-  | symm =>
-    sorry
+  | symm _ _ _ h1 =>
+    simp [sound_equal_symmetric]
+    exact h1
   | trans =>
+
     sorry
