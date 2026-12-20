@@ -143,6 +143,13 @@ theorem sound_equal_transitive (a b c : Formula) :
 --  Chapter VIII, section 83
 --
 
+theorem sound_double_negation (a : Formula) :
+    interpret {left := Formula.not (Formula.not a), right := a} := by
+  unfold interpret
+  dsimp
+  intro x
+  simp [interpret_f]
+
 --
 --  Negation of or
 --
