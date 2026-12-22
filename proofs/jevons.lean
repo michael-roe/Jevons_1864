@@ -156,7 +156,7 @@ theorem sound_equal_transitive (a b c : Formula) :
 --  Chapter VIII, section 83
 --
 
-theorem sound_double_negation (a : Formula) :
+theorem sound_not_not (a : Formula) :
     interpret {left := Formula.not (Formula.not a), right := a} := by
   unfold interpret
   dsimp
@@ -210,7 +210,8 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   | or_comm => sorry
   | or_idem => sorry
   | not_ref => sorry
-  | not_not => sorry
+  | not_not h1 =>
+    exact sound_not_not h1
 
 theorem consistency :
     ¬ Provable {left := Formula.one, right := Formula.zero} := by
