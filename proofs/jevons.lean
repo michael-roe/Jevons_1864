@@ -29,6 +29,12 @@ inductive Provable : Equation -> Prop
   | eq_trans (a b c : Formula) : Provable {left := a, right := b}
     -> Provable {left := b, right := c}
     -> Provable {left := a, right := c}
+  | and_ref (a b c d : Formula) : Provable {left := a, right := c}
+    -> Provable {left := b, right := d}
+    -> Provable {left := Formula.and a b, right := Formula.and c d}
+  | or_ref (a b c d : Formula) : Provable {left := a, right := c}
+    -> Provable {left := b, right := d}
+    -> Provable {left := Formula.or a b, right := Formula.or c d}
   | not_ref (a : Formula) : Provable {left := a, right := b}
     -> Provable {left := Formula.not a, right := Formula.not b}
 
@@ -192,6 +198,8 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   | eq_trans h1 h2 h3 h4 h5 h6 h7  =>
     have h8 := sound_equal_transitive h1 h2 h3
     exact h8 h6 h7
+  | and_ref => sorry
+  | or_ref => sorry
   | not_ref => sorry
 
 theorem consistency :
