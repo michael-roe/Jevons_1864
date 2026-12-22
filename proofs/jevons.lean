@@ -41,6 +41,7 @@ inductive Provable : Equation -> Prop
   | or_idem (a : Formula) : Provable {left := Formula.or a a, right := a}
   | not_ref (a : Formula) : Provable {left := a, right := b}
     -> Provable {left := Formula.not a, right := Formula.not b}
+  | not_not (a : Formula) : Provable {left := Formula.not (Formula.not a), right := a}
 
 def U := { _s : String // True }
 
@@ -209,6 +210,7 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   | or_comm => sorry
   | or_idem => sorry
   | not_ref => sorry
+  | not_not => sorry
 
 theorem consistency :
     ¬ Provable {left := Formula.one, right := Formula.zero} := by
