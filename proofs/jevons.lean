@@ -197,9 +197,8 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   induction h with
   | eq_refl =>
     simp [sound_equal_reflexive]
-  | eq_symm _ _ _ h1 =>
-    simp [sound_equal_symmetric]
-    exact h1
+  | eq_symm h1 h2 h3 h4 =>
+    exact (sound_equal_symmetric h1 h2).mp h4
   | eq_trans h1 h2 h3 h4 h5 h6 h7  =>
     have h8 := sound_equal_transitive h1 h2 h3
     exact h8 h6 h7
