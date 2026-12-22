@@ -195,8 +195,8 @@ theorem sound_not_not (a : Formula) :
 theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   intro e h
   induction h with
-  | eq_refl =>
-    simp [sound_equal_reflexive]
+  | eq_refl h1 =>
+    exact sound_equal_reflexive h1
   | eq_symm h1 h2 h3 h4 =>
     exact (sound_equal_symmetric h1 h2).mp h4
   | eq_trans h1 h2 h3 h4 h5 h6 h7  =>
