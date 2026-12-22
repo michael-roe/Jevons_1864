@@ -33,10 +33,12 @@ inductive Provable : Equation -> Prop
     -> Provable {left := b, right := d}
     -> Provable {left := Formula.and a b, right := Formula.and c d}
   | and_comm (a b : Formula) : Provable {left := Formula.and a b, right := Formula.and b a}
+  | and_idem (a : Formula) : Provable {left := Formula.and a a, right := a}
   | or_ref (a b c d : Formula) : Provable {left := a, right := c}
     -> Provable {left := b, right := d}
     -> Provable {left := Formula.or a b, right := Formula.or c d}
   | or_comm (a b : Formula) : Provable {left := Formula.or a b, right := Formula.or b a}
+  | or_idem (a : Formula) : Provable {left := Formula.or a a, right := a}
   | not_ref (a : Formula) : Provable {left := a, right := b}
     -> Provable {left := Formula.not a, right := Formula.not b}
 
@@ -202,8 +204,10 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
     exact h8 h6 h7
   | and_ref => sorry
   | and_comm => sorry
+  | and_idem => sorry
   | or_ref => sorry
   | or_comm => sorry
+  | or_idem => sorry
   | not_ref => sorry
 
 theorem consistency :
