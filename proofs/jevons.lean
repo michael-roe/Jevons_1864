@@ -23,10 +23,10 @@ structure Equation where
   right : Formula
 
 inductive Provable : Equation -> Prop
-  | refl (a : Formula) : Provable {left := a, right := a}
-  | symm (a b : Formula) : Provable {left := a, right := b}
+  | eq_refl (a : Formula) : Provable {left := a, right := a}
+  | eq_symm (a b : Formula) : Provable {left := a, right := b}
     -> Provable {left := b, right := a}
-  | trans (a b c : Formula) : Provable {left := a, right := b}
+  | eq_trans (a b c : Formula) : Provable {left := a, right := b}
     -> Provable {left := b, right := c}
     -> Provable {left := a, right := c}
 
@@ -182,12 +182,12 @@ theorem sound_double_negation (a : Formula) :
 theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   intro e h
   induction h with
-  | refl =>
+  | eq_refl =>
     simp [sound_equal_reflexive]
-  | symm _ _ _ h1 =>
+  | eq_symm _ _ _ h1 =>
     simp [sound_equal_symmetric]
     exact h1
-  | trans h1 h2 h3 h4 h5 h6 h7  =>
+  | eq_trans h1 h2 h3 h4 h5 h6 h7  =>
     have h8 := sound_equal_transitive h1 h2 h3
     exact h8 h6 h7
 
