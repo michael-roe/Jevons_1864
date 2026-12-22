@@ -29,6 +29,8 @@ inductive Provable : Equation -> Prop
   | eq_trans (a b c : Formula) : Provable {left := a, right := b}
     -> Provable {left := b, right := c}
     -> Provable {left := a, right := c}
+  | not_ref (a : Formula) : Provable {left := a, right := b}
+    -> Provable {left := Formula.not a, right := Formula.not b}
 
 def U := { _s : String // True }
 
@@ -190,6 +192,7 @@ theorem soundness : ∀ {e : Equation}, Provable e → interpret e := by
   | eq_trans h1 h2 h3 h4 h5 h6 h7  =>
     have h8 := sound_equal_transitive h1 h2 h3
     exact h8 h6 h7
+  | not_ref => sorry
 
 theorem consistency :
     ¬ Provable {left := Formula.one, right := Formula.zero} := by
